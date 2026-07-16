@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INCO CLUB — Berlin</title>
+<meta name="description" content="Berlində 3 günlük qapalı proqram. Qrupda cəmi 2–3 nəfər. Tam məxfilik. Yalnız müraciətlə.">
+<style>
+  :root{
+    --bg:#070506;
+    --bg-raise:#0d090b;
+    --ink:#ece5e0;
+    --ink-dim:#9a8f8a;
+    --ink-faint:#5f5652;
+    --red:#c8102e;
+    --red-deep:#7a0619;
+    --red-glow:rgba(200,16,46,.35);
+    --hairline:rgba(236,229,224,.08);
+    --serif:"Times New Roman",Times,Georgia,"Noto Serif",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  /* grain */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* language visibility */
+  .ru-txt{display:none}
+  html.lang-ru .az-txt{display:none}
+  html.lang-ru .ru-txt{display:revert}
+
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:rgba(7,5,6,.72);
+    box-shadow:0 1px 0 var(--hairline);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .wordmark{
+    font-family:var(--serif);font-size:20px;letter-spacing:.34em;font-weight:400;
+    color:var(--ink);text-decoration:none;white-space:nowrap;
+  }
+  .wordmark b{color:var(--red);font-weight:400}
+  .nav-right{display:flex;align-items:center;gap:18px}
+  .lang{display:flex;gap:2px;border:1px solid var(--hairline);border-radius:999px;padding:3px}
+  .lang button{
+    background:none;border:0;color:var(--ink-faint);font:600 11px/1 var(--sans);
+    letter-spacing:.12em;padding:8px 12px;border-radius:999px;cursor:pointer;min-height:28px;
+    transition-property:color,background-color;transition-duration:.25s;
+  }
+  .lang button.on{color:var(--ink);background:rgba(200,16,46,.18)}
+  .btn{
+    display:inline-block;background:var(--red);color:#fff;text-decoration:none;
+    font:600 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;
+    padding:15px 26px;border-radius:4px;border:0;cursor:pointer;
+    box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,0 8px 28px -8px var(--red-glow);
+    transition-property:transform,background-color,box-shadow;transition-duration:.25s;
+  }
+  .btn:hover{background:#dd1436;box-shadow:0 0 0 1px rgba(255,255,255,.1) inset,0 10px 34px -6px var(--red-glow)}
+  .btn:active{transform:scale(.96)}
+  .btn-ghost{
+    background:none;color:var(--ink);box-shadow:0 0 0 1px rgba(236,229,224,.22) inset;
+  }
+  .btn-ghost:hover{background:rgba(236,229,224,.06);box-shadow:0 0 0 1px rgba(236,229,224,.34) inset}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;padding-top:64px}
+  .hero-bg{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(58% 42% at 72% 20%,rgba(200,16,46,.16),transparent 65%),
+      radial-gradient(40% 34% at 12% 88%,rgba(122,6,25,.22),transparent 70%);
+  }
+  .kicker{
+    font:600 11px/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--red);
+    margin-bottom:28px;
+  }
+  h1{
+    font-family:var(--serif);font-weight:400;font-size:clamp(42px,7.4vw,92px);
+    line-height:1.04;letter-spacing:-.012em;text-wrap:balance;max-width:15ch;
+  }
+  h1 em{font-style:italic;color:var(--red)}
+  .hero-sub{
+    margin-top:34px;font-size:clamp(16px,2vw,20px);color:var(--ink-dim);max-width:52ch;text-wrap:pretty;
+  }
+  .hero-cta{margin-top:44px;display:flex;gap:14px;flex-wrap:wrap}
+  .hero-meta{
+    margin-top:72px;padding-top:22px;box-shadow:0 -1px 0 var(--hairline);
+    display:flex;gap:38px;flex-wrap:wrap;
+    font:600 11px/1.7 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);
+  }
+  .hero-meta span b{display:block;color:var(--ink);font-weight:600}
+  @media (prefers-reduced-motion:no-preference){
+    .reveal{opacity:0;translate:0 18px;animation:rise .9s cubic-bezier(.2,0,0,1) forwards}
+    .reveal.d1{animation-delay:.1s}.reveal.d2{animation-delay:.22s}.reveal.d3{animation-delay:.34s}.reveal.d4{animation-delay:.46s}
+    @keyframes rise{to{opacity:1;translate:0 0}}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:110px 0}
+  .sec-label{
+    font:600 11px/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--red);margin-bottom:20px;
+  }
+  h2{
+    font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.4vw,52px);line-height:1.12;
+    letter-spacing:-.01em;text-wrap:balance;max-width:24ch;
+  }
+  .lede{margin-top:24px;font-size:18px;color:var(--ink-dim);max-width:62ch;text-wrap:pretty}
+  .lede strong{color:var(--ink);font-weight:600}
+  .rule{height:1px;background:var(--hairline);border:0}
+
+  /* what */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hairline);margin-top:56px;border-radius:10px;overflow:hidden}
+  .cell{background:var(--bg-raise);padding:34px 28px}
+  .cell h3{font-family:var(--serif);font-weight:400;font-size:22px;margin-bottom:12px}
+  .cell p{font-size:14.5px;color:var(--ink-dim);text-wrap:pretty}
+  .cell .num{font-family:var(--serif);font-size:13px;color:var(--red);letter-spacing:.3em;display:block;margin-bottom:18px}
+
+  /* program */
+  .days{margin-top:56px;display:flex;flex-direction:column}
+  .day{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:34px 0;box-shadow:0 1px 0 var(--hairline)}
+  .day:first-child{box-shadow:0 1px 0 var(--hairline),0 -1px 0 var(--hairline)}
+  .day-name{font:600 12px/1.6 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--red)}
+  .day h3{font-family:var(--serif);font-weight:400;font-size:24px;margin-bottom:10px}
+  .day p{color:var(--ink-dim);max-width:60ch;text-wrap:pretty}
+  .mystique{
+    margin-top:34px;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink-dim);
+  }
+
+  /* for / not for */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--hairline);margin-top:56px;border-radius:10px;overflow:hidden}
+  .side{background:var(--bg-raise);padding:42px 36px}
+  .side h3{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:26px}
+  .side.yes h3{color:var(--ink)}
+  .side.no h3{color:var(--ink-faint)}
+  .side ul{list-style:none}
+  .side li{padding:11px 0 11px 30px;position:relative;color:var(--ink-dim);font-size:15.5px;text-wrap:pretty}
+  .side.yes li::before{content:"";position:absolute;left:0;top:19px;width:14px;height:1px;background:var(--red)}
+  .side.no li::before{content:"";position:absolute;left:2px;top:14px;width:10px;height:10px;opacity:.5;
+    background:linear-gradient(45deg,transparent 45%,var(--ink-faint) 45%,var(--ink-faint) 55%,transparent 55%),
+               linear-gradient(-45deg,transparent 45%,var(--ink-faint) 45%,var(--ink-faint) 55%,transparent 55%)}
+  .side.no li{color:var(--ink-faint)}
+
+  /* discretion */
+  .creed{margin-top:56px;display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--hairline);border-radius:10px;overflow:hidden}
+  .creed div{background:var(--bg-raise);padding:34px 30px}
+  .creed p{font-family:var(--serif);font-size:20px;line-height:1.4;text-wrap:balance}
+  .creed small{display:block;margin-top:12px;font:400 13.5px/1.6 var(--sans);color:var(--ink-dim)}
+
+  /* safety strip */
+  .safety{background:var(--bg-raise);border-radius:12px;padding:44px 40px;margin-top:56px;
+    box-shadow:0 0 0 1px var(--hairline) inset,0 30px 60px -40px rgba(0,0,0,.8)}
+  .safety p{color:var(--ink-dim);max-width:70ch;text-wrap:pretty}
+  .safety p+p{margin-top:14px}
+  .safety strong{color:var(--ink)}
+
+  /* tiers */
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+  .tier{
+    background:var(--bg-raise);border-radius:14px;padding:36px 30px;display:flex;flex-direction:column;
+    box-shadow:0 0 0 1px var(--hairline) inset;
+    transition-property:box-shadow,transform;transition-duration:.3s;
+  }
+  .tier:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(236,229,224,.16) inset,0 24px 50px -30px rgba(0,0,0,.9)}
+  .tier.feature{box-shadow:0 0 0 1px rgba(200,16,46,.5) inset,0 0 44px -18px var(--red-glow)}
+  .tier.feature:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(200,16,46,.7) inset,0 0 54px -14px var(--red-glow)}
+  .tier-name{font:600 12px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--red)}
+  .tier-price{font-family:var(--serif);font-size:44px;margin:20px 0 4px;font-variant-numeric:tabular-nums}
+  .tier-price small{font-size:16px;color:var(--ink-faint)}
+  .tier-hotel{font-size:13.5px;color:var(--ink-dim);margin-bottom:24px}
+  .tier ul{list-style:none;flex:1}
+  .tier li{padding:9px 0 9px 26px;position:relative;font-size:14.5px;color:var(--ink-dim);box-shadow:0 -1px 0 var(--hairline)}
+  .tier li::before{content:"";position:absolute;left:0;top:17px;width:12px;height:1px;background:var(--red)}
+  .tier-note{margin-top:26px;font-size:13px;color:var(--ink-faint);text-wrap:pretty}
+  .tiers-foot{margin-top:26px;font-size:14px;color:var(--ink-faint);text-wrap:pretty}
+
+  /* process */
+  .steps{counter-reset:s;margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hairline);border-radius:10px;overflow:hidden}
+  .step{background:var(--bg-raise);padding:30px 26px;counter-increment:s}
+  .step::before{content:"0" counter(s);font-family:var(--serif);font-size:14px;color:var(--red);letter-spacing:.28em;display:block;margin-bottom:16px}
+  .step h3{font-size:15px;font-weight:600;margin-bottom:8px;letter-spacing:.02em}
+  .step p{font-size:13.5px;color:var(--ink-dim);text-wrap:pretty}
+
+  /* faq */
+  .faq{margin-top:56px;box-shadow:0 -1px 0 var(--hairline)}
+  details{box-shadow:0 1px 0 var(--hairline)}
+  summary{
+    cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;
+    padding:24px 4px;font-family:var(--serif);font-size:19px;min-height:44px;
+    transition-property:color;transition-duration:.2s;
+  }
+  summary:hover{color:#fff}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:var(--serif);color:var(--red);font-size:24px;flex-shrink:0;
+    transition-property:rotate;transition-duration:.3s}
+  details[open] summary::after{rotate:45deg}
+  details p{padding:0 4px 26px;color:var(--ink-dim);max-width:68ch;text-wrap:pretty}
+
+  /* apply */
+  #apply .panel{
+    background:var(--bg-raise);border-radius:16px;padding:52px 48px;margin-top:56px;
+    box-shadow:0 0 0 1px var(--hairline) inset,0 40px 80px -50px rgba(0,0,0,.9);
+    position:relative;overflow:hidden;
+  }
+  #apply .panel::before{content:"";position:absolute;top:-120px;right:-120px;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle,rgba(200,16,46,.14),transparent 70%);pointer-events:none}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
+  .field{display:flex;flex-direction:column;gap:8px}
+  .field.full{grid-column:1/-1}
+  label{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim)}
+  input,select,textarea{
+    background:rgba(236,229,224,.045);border:0;border-radius:8px;color:var(--ink);
+    font:400 15px/1.5 var(--sans);padding:14px 16px;min-height:48px;width:100%;
+    box-shadow:0 0 0 1px var(--hairline) inset;outline:none;
+    transition-property:box-shadow,background-color;transition-duration:.25s;
+  }
+  textarea{resize:vertical;min-height:110px}
+  input:focus,select:focus,textarea:focus{box-shadow:0 0 0 1px rgba(200,16,46,.65) inset;background:rgba(236,229,224,.06)}
+  select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239a8f8a' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+  .consent{display:flex;gap:12px;align-items:flex-start;margin-top:26px;font-size:13.5px;color:var(--ink-dim)}
+  .consent input{width:18px;min-height:18px;height:18px;margin-top:2px;accent-color:var(--red);flex-shrink:0}
+  .submit-row{margin-top:34px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .quiet{font-size:13px;color:var(--ink-faint)}
+  .form-ok{display:none;margin-top:36px;font-family:var(--serif);font-size:22px;line-height:1.4;color:var(--ink)}
+  .form-ok.show{display:block}
+  form.sent{display:none}
+
+  /* footer */
+  footer{padding:70px 0 46px;box-shadow:0 -1px 0 var(--hairline)}
+  .foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+  .foot .wordmark{font-size:16px}
+  .foot-links{display:flex;gap:26px;font-size:13px}
+  .foot-links a{color:var(--ink-dim);text-decoration:none;padding:10px 0;
+    transition-property:color;transition-duration:.2s}
+  .foot-links a:hover{color:var(--ink)}
+  .legal{margin-top:34px;font-size:12px;color:var(--ink-faint);max-width:74ch;text-wrap:pretty}
+  .legal p+p{margin-top:8px}
+
+  @media (max-width:820px){
+    section{padding:76px 0}
+    .grid3,.tiers{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .split,.creed{grid-template-columns:1fr}
+    .day{grid-template-columns:1fr;gap:8px}
+    .fgrid{grid-template-columns:1fr}
+    #apply .panel{padding:38px 24px}
+    .hero-meta{gap:22px}
+    .nav .btn{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="#top">INCO<b>&nbsp;CLUB</b></a>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Dil / Язык">
+        <button id="btn-az" class="on" onclick="setLang('az')">AZ</button>
+        <button id="btn-ru" onclick="setLang('ru')">RU</button>
+      </div>
+      <a class="btn" href="#apply">
+        <span class="az-txt">Müraciət edin</span><span class="ru-txt">Подать заявку</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<main id="top">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="wrap">
+      <p class="kicker reveal"><span class="az-txt">Berlin · Qapalı klub</span><span class="ru-txt">Берлин · Закрытый клуб</span></p>
+      <h1 class="reveal d1">
+        <span class="az-txt">Həyatınızı dəyişmək üçün üç gün — <em>Berlində.</em></span>
+        <span class="ru-txt">Три дня, чтобы изменить жизнь — <em>в Берлине.</em></span>
+      </h1>
+      <p class="hero-sub reveal d2">
+        <span class="az-txt">INCO CLUB — kiçik qapalı qruplar üçün üç günlük Berlin proqramı. Gündüz şəhər və ciddi söhbətlər, axşam Berlinin dünyaca məşhur gecə həyatı — iki təsisçinin müşayiəti ilə. Qrupda cəmi 2–3 nəfər. Qoşulmaq yalnız müraciətlə.</span>
+        <span class="ru-txt">INCO CLUB — трёхдневная программа в Берлине для маленьких закрытых групп. Днём город и серьёзные разговоры, вечером всемирно известная ночная жизнь Берлина — в сопровождении двух основателей. В группе всего 2–3 человека. Участие только по заявке.</span>
+      </p>
+      <div class="hero-cta reveal d3">
+        <a class="btn" href="#apply"><span class="az-txt">Müraciət edin</span><span class="ru-txt">Подать заявку</span></a>
+        <a class="btn btn-ghost" href="#what"><span class="az-txt">Ətraflı</span><span class="ru-txt">Подробнее</span></a>
+      </div>
+      <div class="hero-meta reveal d4">
+        <span><b><span class="az-txt">3 gün</span><span class="ru-txt">3 дня</span></b><span class="az-txt">Cümə — bazar</span><span class="ru-txt">Пятница — воскресенье</span></span>
+        <span><b>2–3</b><span class="az-txt">Nəfərlik qrup</span><span class="ru-txt">Человека в группе</span></span>
+        <span><b>Berlin</b><span class="az-txt">Bələdçi ilə, içəridən</span><span class="ru-txt">Изнутри, с проводником</span></span>
+        <span><b><span class="az-txt">Soyad yoxdur</span><span class="ru-txt">Без фамилий</span></b><span class="az-txt">Tam məxfilik</span><span class="ru-txt">Полная конфиденциальность</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT -->
+  <section id="what">
+    <div class="wrap">
+      <p class="sec-label"><span class="az-txt">Bu nədir</span><span class="ru-txt">Что это</span></p>
+      <h2>
+        <span class="az-txt">Berlini az adamın gördüyü tərəfdən görəcəksiniz.</span>
+        <span class="ru-txt">Вы увидите Берлин с той стороны, которую видят немногие.</span>
+      </h2>
+      <p class="lede">
+        <span class="az-txt">INCO CLUB — 30–45 yaşlı kişilər üçün <strong>üç günlük qapalı proqramdır</strong>. Cümədən bazara Berlində oluruq: gündüz şəhəri gəzirik və yemək süfrəsi ətrafında söhbət edirik, axşam Berlinin məşhur klublarına gedirik — bizim bələdçiliyimizlə. Məqsəd sadədir: bir neçə günlük gündəlik rejimdən çıxmaq, öz həyatınıza kənardan baxmaq və evə konkret qərarlarla qayıtmaq.</span>
+        <span class="ru-txt">INCO CLUB — это <strong>закрытая трёхдневная программа</strong> для мужчин 30–45 лет. С пятницы по воскресенье мы в Берлине: днём гуляем по городу и разговариваем за столом, вечером идём в знаменитые берлинские клубы — с нами как проводниками. Цель простая: на несколько дней выйти из привычного режима, посмотреть на свою жизнь со стороны и вернуться домой с конкретными решениями.</span>
+      </p>
+      <div class="grid3">
+        <div class="cell">
+          <span class="num">I</span>
+          <h3><span class="az-txt">Berlin gecəsi</span><span class="ru-txt">Берлинская ночь</span></h3>
+          <p><span class="az-txt">Berlin klubları dünyada məşhurdur, amma qapılarından keçmək çətindir. Biz illərdir bu şəhərdə yaşayırıq və sizi özümüz aparırıq. İçəridə heç kim kimliyinizi soruşmur — bu, az yerdə tapılan sərbəstlikdir.</span><span class="ru-txt">Берлинские клубы известны на весь мир, но попасть в них непросто. Мы живём в этом городе много лет и проведём вас сами. Внутри никто не спрашивает, кто вы — такая свобода мало где есть.</span></p>
+        </div>
+        <div class="cell">
+          <span class="num">II</span>
+          <h3><span class="az-txt">Kişi söhbəti</span><span class="ru-txt">Мужской разговор</span></h3>
+          <p><span class="az-txt">Gəzinti və süfrə ətrafında söhbətlər — iş, ailə, gələcək barədə. Qrup kiçik olduğu üçün söhbət səthi qalmır. Nə qədər açılmaq — tamamilə sizin seçiminizdir.</span><span class="ru-txt">Разговоры на прогулках и за столом — о работе, семье, будущем. Группа маленькая, поэтому разговор не остаётся поверхностным. Насколько открываться — решаете только вы.</span></p>
+        </div>
+        <div class="cell">
+          <span class="num">III</span>
+          <h3><span class="az-txt">Nəfəs məşqləri</span><span class="ru-txt">Дыхательные упражнения</span></h3>
+          <p><span class="az-txt">Səhərlər tibb təhsilli həmtəsisçimizin hazırladığı nəfəs məşqləri: gərginliyi azaldır, gecədən sonra bərpa edir. Proqramda heç bir maddə yoxdur — hər şey tam ayıq başla keçir.</span><span class="ru-txt">По утрам — дыхательные упражнения, составленные нашим сооснователем с медицинским образованием: снимают напряжение, восстанавливают после ночи. Никаких веществ в программе нет — всё проходит на трезвую голову.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAM -->
+  <section id="program">
+    <div class="wrap">
+      <p class="sec-label"><span class="az-txt">Proqram</span><span class="ru-txt">Программа</span></p>
+      <h2><span class="az-txt">Üç gün necə keçir</span><span class="ru-txt">Как проходят три дня</span></h2>
+      <div class="days">
+        <div class="day">
+          <div class="day-name"><span class="az-txt">Cümə</span><span class="ru-txt">Пятница</span></div>
+          <div>
+            <h3><span class="az-txt">Gəliş və tanışlıq</span><span class="ru-txt">Прибытие и знакомство</span></h3>
+            <p><span class="az-txt">Hotelə yerləşirsiniz. Axşam birlikdə şam edirik: tanış oluruq, proqramı və şəhəri təqdim edirik. Gecə — ilk klub.</span><span class="ru-txt">Вы заселяетесь в отель. Вечером ужинаем вместе: знакомимся, рассказываем о программе и городе. Ночью — первый клуб.</span></p>
+          </div>
+        </div>
+        <div class="day">
+          <div class="day-name"><span class="az-txt">Şənbə</span><span class="ru-txt">Суббота</span></div>
+          <div>
+            <h3><span class="az-txt">Əsas gün</span><span class="ru-txt">Главный день</span></h3>
+            <p><span class="az-txt">Səhər nəfəs məşqləri. Gündüz uzun şəhər gəzintisi və söhbətin davamı. Axşam — Berlinin ən tanınmış underground klublarından biri.</span><span class="ru-txt">Утром дыхательные упражнения. Днём долгая прогулка по городу и продолжение разговора. Вечером — один из самых известных underground-клубов Берлина.</span></p>
+          </div>
+        </div>
+        <div class="day">
+          <div class="day-name"><span class="az-txt">Bazar</span><span class="ru-txt">Воскресенье</span></div>
+          <div>
+            <h3><span class="az-txt">Yekun</span><span class="ru-txt">Итог</span></h3>
+            <p><span class="az-txt">Səhər sakit yekun söhbəti: bu üç gündən özünüzlə nə aparırsınız, evdə nədən başlayacaqsınız. Günorta — yola salırıq.</span><span class="ru-txt">Утром спокойный итоговый разговор: что вы увозите с собой и с чего начнёте дома. Днём — провожаем.</span></p>
+          </div>
+        </div>
+      </div>
+      <p class="mystique">
+        <span class="az-txt">Proqramın tam təfərrüatı yalnız dəvət alanlara göndərilir.</span>
+        <span class="ru-txt">Полные детали программы отправляются только приглашённым.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- WHO -->
+  <section id="who">
+    <div class="wrap">
+      <p class="sec-label"><span class="az-txt">Kimlər üçün</span><span class="ru-txt">Для кого</span></p>
+      <h2><span class="az-txt">Bu proqram hamı üçün deyil.</span><span class="ru-txt">Эта программа не для всех.</span></h2>
+      <div class="split">
+        <div class="side yes">
+          <h3><span class="az-txt">Sizin üçündür, əgər…</span><span class="ru-txt">Это для вас, если…</span></h3>
+          <ul>
+            <li><span class="az-txt">30–45 yaşındasınız və həyatınızda dəyişiklik vaxtının çatdığını hiss edirsiniz</span><span class="ru-txt">Вам 30–45, и вы чувствуете, что пришло время что-то менять</span></li>
+            <li><span class="az-txt">«El nə deyər» düşüncəsi ilə yaşamaqdan yorulmusunuz</span><span class="ru-txt">Вы устали жить с оглядкой на «что люди скажут»</span></li>
+            <li><span class="az-txt">Yaxın ətrafda açıq danışmaq çətindir — bəzi mövzular tanımadığın adamlarla daha rahat danışılır</span><span class="ru-txt">В близком кругу говорить открыто трудно — некоторые темы проще обсуждать с людьми со стороны</span></li>
+            <li><span class="az-txt">Berlini turist kimi yox, içəridən görmək istəyirsiniz</span><span class="ru-txt">Хотите увидеть Берлин не как турист, а изнутри</span></li>
+          </ul>
+        </div>
+        <div class="side no">
+          <h3><span class="az-txt">Sizin üçün deyil, əgər…</span><span class="ru-txt">Это не для вас, если…</span></h3>
+          <ul>
+            <li><span class="az-txt">Adi əyləncə turu axtarırsınızsa — bunun üçün turagentliklər var</span><span class="ru-txt">Ищете обычный развлекательный тур — для этого есть турагентства</span></li>
+            <li><span class="az-txt">İçki-yemək səfəri gözləyirsinizsə</span><span class="ru-txt">Ждёте поездку из серии «поесть-выпить»</span></li>
+            <li><span class="az-txt">Kiminsə problemlərinizi sizin əvəzinizə həll etməsini istəyirsinizsə</span><span class="ru-txt">Хотите, чтобы кто-то решил ваши вопросы за вас</span></li>
+            <li><span class="az-txt">Hazır deyilsinizsə — bu da normaldır. Vaxtı gələndə qayıdın</span><span class="ru-txt">Не готовы — это нормально. Возвращайтесь, когда придёт время</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCRETION -->
+  <section id="discretion">
+    <div class="wrap">
+      <p class="sec-label"><span class="az-txt">Məxfilik</span><span class="ru-txt">Конфиденциальность</span></p>
+      <h2><span class="az-txt">Evdə heç kim bilməyəcək.</span><span class="ru-txt">Дома никто не узнает.</span></h2>
+      <p class="lede">
+        <span class="az-txt">Belə səfər barədə hər kəsə danışmaq istəməyə bilərsiniz — bunu başa düşürük. Ona görə qaydalarımız sərtdir:</span>
+        <span class="ru-txt">Возможно, вы не захотите рассказывать об этой поездке всем — мы это понимаем. Поэтому наши правила строгие:</span>
+      </p>
+      <div class="creed">
+        <div>
+          <p><span class="az-txt">Qrupda yalnız adlar.</span><span class="ru-txt">В группе — только имена.</span></p>
+          <small><span class="az-txt">Soyad, vəzifə, şirkət — nə soruşulur, nə deyilir.</span><span class="ru-txt">Фамилии, должности, компании — не спрашиваются и не называются.</span></small>
+        </div>
+        <div>
+          <p><span class="az-txt">Nə foto, nə video.</span><span class="ru-txt">Ни фото, ни видео.</span></p>
+          <small><span class="az-txt">Nə saytda, nə sosial şəbəkədə. Üzü görünən rəy dərc etmirik.</span><span class="ru-txt">Ни на сайте, ни в соцсетях. Отзывы с лицами не публикуем.</span></small>
+        </div>
+        <div>
+          <p><span class="az-txt">Üzv siyahısı yoxdur.</span><span class="ru-txt">Списка участников не существует.</span></p>
+          <small><span class="az-txt">Kim gəlib, nə vaxt gəlib — heç kimə açıqlanmır.</span><span class="ru-txt">Кто приезжал и когда — не раскрывается никому.</span></small>
+        </div>
+        <div>
+          <p><span class="az-txt">Burada deyilən burada qalır.</span><span class="ru-txt">Что сказано здесь — остаётся здесь.</span></p>
+          <small><span class="az-txt">Klubun birinci və pozulmaz qaydası budur.</span><span class="ru-txt">Первое и нерушимое правило клуба.</span></small>
+        </div>
+      </div>
+      <div class="safety">
+        <p><span class="az-txt"><strong>Təhlükəsizlik bizdə ciddi məsələdir.</strong> Proqramda heç bir qadağan olunmuş maddə yoxdur və olmayacaq. Qəbuldan əvvəl hər iştirakçı sağlamlıq sorğusu doldurur: intensiv nəfəs məşqləri və gecə həyatı hər adama uyğun deyil, biz bunu əvvəlcədən yoxlayırıq.</span><span class="ru-txt"><strong>Безопасность для нас — серьёзный вопрос.</strong> В программе нет и не будет запрещённых веществ. Перед приёмом каждый участник заполняет анкету здоровья: интенсивные дыхательные упражнения и ночная жизнь подходят не каждому, и мы проверяем это заранее.</span></p>
+        <p><span class="az-txt">Təsisçilərdən biri tibb təhsillidir — proqram onun iştirakı ilə qurulub. Bu, tibbi xidmət və ya terapiya deyil, amma hər addımı düşünülmüş proqramdır.</span><span class="ru-txt">Один из основателей — с медицинским образованием; программа построена с его участием. Это не медицинская услуга и не терапия, но программа, в которой продуман каждый шаг.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIERS -->
+  <section id="tiers">
+    <div class="wrap">
+      <p class="sec-label"><span class="az-txt">Paketlər</span><span class="ru-txt">Пакеты</span></p>
+      <h2><span class="az-txt">Üç paket. Proqram eynidir — fərq hoteldədir.</span><span class="ru-txt">Три пакета. Программа одна — разница в отеле.</span></h2>
+      <div class="tiers">
+        <div class="tier">
+          <span class="tier-name">Member</span>
+          <div class="tier-price">1 500 <small>€</small></div>
+          <div class="tier-hotel"><span class="az-txt">4★ butik hotel, 2 gecə</span><span class="ru-txt">Бутик-отель 4★, 2 ночи</span></div>
+          <ul>
+            <li><span class="az-txt">Üç günlük proqramın hamısı</span><span class="ru-txt">Вся трёхдневная программа</span></li>
+            <li><span class="az-txt">Söhbətlər və nəfəs məşqləri</span><span class="ru-txt">Разговоры и дыхательные упражнения</span></li>
+            <li><span class="az-txt">Klub gecələri — bələdçi ilə</span><span class="ru-txt">Клубные ночи — с проводником</span></li>
+            <li><span class="az-txt">Şam yeməkləri daxildir</span><span class="ru-txt">Ужины включены</span></li>
+          </ul>
+          <p class="tier-note"><span class="az-txt">Başlamaq üçün hər şey var.</span><span class="ru-txt">Всё, что нужно для старта.</span></p>
+        </div>
+        <div class="tier feature">
+          <span class="tier-name">Inner Circle</span>
+          <div class="tier-price">2 200 <small>€</small></div>
+          <div class="tier-hotel"><span class="az-txt">5★ dizayn hotel, 2 gecə</span><span class="ru-txt">Дизайн-отель 5★, 2 ночи</span></div>
+          <ul>
+            <li><span class="az-txt">Member-dəki hər şey</span><span class="ru-txt">Всё из Member</span></li>
+            <li><span class="az-txt">Daha yüksək səviyyəli hotel</span><span class="ru-txt">Отель выше классом</span></li>
+            <li><span class="az-txt">Qayıdandan sonra 30 gün ərzində 1 fərdi onlayn söhbət</span><span class="ru-txt">1 личный онлайн-разговор в течение 30 дней после возвращения</span></li>
+          </ul>
+          <p class="tier-note"><span class="az-txt">Ən çox seçilən.</span><span class="ru-txt">Выбирают чаще всего.</span></p>
+        </div>
+        <div class="tier">
+          <span class="tier-name">Founder's Table</span>
+          <div class="tier-price">3 200 <small>€</small></div>
+          <div class="tier-hotel"><span class="az-txt">Suite səviyyəli hotel, 2 gecə</span><span class="ru-txt">Отель уровня suite, 2 ночи</span></div>
+          <ul>
+            <li><span class="az-txt">Inner Circle-dakı hər şey</span><span class="ru-txt">Всё из Inner Circle</span></li>
+            <li><span class="az-txt">90 gün ərzində 3 fərdi onlayn söhbət</span><span class="ru-txt">3 личных онлайн-разговора в течение 90 дней</span></li>
+            <li><span class="az-txt">Növbəti proqramlara birinci növbədə dəvət</span><span class="ru-txt">Приглашение на следующие программы в первую очередь</span></li>
+          </ul>
+          <p class="tier-note"><span class="az-txt">Qayıdandan sonra 3 ay sizinlə əlaqədə qalırıq.</span><span class="ru-txt">После возвращения мы остаёмся с вами на связи ещё 3 месяца.</span></p>
+        </div>
+      </div>
+      <p class="tiers-foot">
+        <span class="az-txt">Qiymətə hotel, proqram və qeyd olunan yeməklər daxildir. Aviabilet və Şengen vizası iştirakçının öz üzərinə düşür. Ödəniş yalnız dəvətdən sonra — fərdi ödəniş linki ilə.</span>
+        <span class="ru-txt">В цену входят отель, программа и указанные приёмы пищи. Авиабилеты и шенгенская виза — на участнике. Оплата только после приглашения — по персональной платёжной ссылке.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <p class="sec-label"><span class="az-txt">Necə qoşulmalı</span><span class="ru-txt">Как попасть</span></p>
+      <h2><span class="az-txt">Biz satmırıq. Seçirik.</span><span class="ru-txt">Мы не продаём. Мы выбираем.</span></h2>
+      <div class="steps">
+        <div class="step">
+          <h3><span class="az-txt">Müraciət</span><span class="ru-txt">Заявка</span></h3>
+          <p><span class="az-txt">Aşağıdakı formu doldurursunuz — 5 dəqiqə çəkir.</span><span class="ru-txt">Заполняете форму ниже — займёт 5 минут.</span></p>
+        </div>
+        <div class="step">
+          <h3><span class="az-txt">Söhbət</span><span class="ru-txt">Разговор</span></h3>
+          <p><span class="az-txt">Uyğun namizədlərlə qısa onlayn görüş keçiririk.</span><span class="ru-txt">С подходящими кандидатами коротко созваниваемся.</span></p>
+        </div>
+        <div class="step">
+          <h3><span class="az-txt">Dəvət</span><span class="ru-txt">Приглашение</span></h3>
+          <p><span class="az-txt">Seçilənlərə tarixlər və ödəniş linki göndərilir.</span><span class="ru-txt">Приглашённым отправляются даты и платёжная ссылка.</span></p>
+        </div>
+        <div class="step">
+          <h3><span class="az-txt">Berlin</span><span class="ru-txt">Берлин</span></h3>
+          <p><span class="az-txt">Viza, bilet — və görüşənədək.</span><span class="ru-txt">Виза, билет — и до встречи.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <p class="sec-label"><span class="az-txt">Suallar</span><span class="ru-txt">Вопросы</span></p>
+      <h2><span class="az-txt">Tez-tez soruşulanlar</span><span class="ru-txt">Частые вопросы</span></h2>
+      <div class="faq">
+        <details>
+          <summary><span class="az-txt">Bu, terapiyadır?</span><span class="ru-txt">Это терапия?</span></summary>
+          <p><span class="az-txt">Xeyr. Bu, nə tibbi xidmətdir, nə psixoterapiya — üç günlük qapalı proqramdır: şəhər, söhbətlər, nəfəs məşqləri, klublar. Ağır psixoloji dövr yaşayırsınızsa, əvvəlcə mütəxəssisə müraciət etməyinizi məsləhət görürük.</span><span class="ru-txt">Нет. Это не медицинская услуга и не психотерапия — это трёхдневная закрытая программа: город, разговоры, дыхательные упражнения, клубы. Если вы переживаете тяжёлый психологический период, советуем сначала обратиться к специалисту.</span></p>
+        </details>
+        <details>
+          <summary><span class="az-txt">Proqramda hansısa maddə var?</span><span class="ru-txt">Есть ли в программе какие-либо вещества?</span></summary>
+          <p><span class="az-txt">Xeyr. Heç bir qadağan olunmuş maddə yoxdur — nə proqramda, nə qrupumuzun içində klubda. Bu, şifahi söz deyil, yazılı qaydadır.</span><span class="ru-txt">Нет. Никаких запрещённых веществ — ни в программе, ни внутри нашей группы в клубе. Это не устная договорённость, а писаное правило.</span></p>
+        </details>
+        <details>
+          <summary><span class="az-txt">Viza məsələsi necə həll olunur?</span><span class="ru-txt">Как решается вопрос с визой?</span></summary>
+          <p><span class="az-txt">Şengen vizasını iştirakçı özü alır. Proses 3–6 həftə çəkə bilər — ona görə müraciəti gec qoymayın. Dəvətdən sonra hotel rezervasiyası sənədləri ilə kömək edirik.</span><span class="ru-txt">Шенгенскую визу участник получает сам. Процесс может занять 3–6 недель — поэтому не откладывайте заявку. После приглашения помогаем с документами по брони отеля.</span></p>
+        </details>
+        <details>
+          <summary><span class="az-txt">Bunu kim təşkil edir?</span><span class="ru-txt">Кто это организует?</span></summary>
+          <p><span class="az-txt">İki təsisçi. Biri illərdir Berlində yaşayan sahibkardır — şəhəri və klub mühitini içəridən tanıyır. Digəri tibb təhsilli mütəxəssisdir — proqramın təhlükəsizliyinə o cavabdehdir. Klubun qaydasına görə tam adlar dəvət alanlara açılır; sənəd tərəfdə qeydiyyatlı şirkət dayanır.</span><span class="ru-txt">Два основателя. Один — предприниматель, много лет живущий в Берлине, знающий город и клубную среду изнутри. Второй — специалист с медицинским образованием, отвечающий за безопасность программы. По правилам клуба полные имена открываются приглашённым; юридически за клубом стоит зарегистрированная компания.</span></p>
+        </details>
+        <details>
+          <summary><span class="az-txt">Niyə məhz Berlin?</span><span class="ru-txt">Почему именно Берлин?</span></summary>
+          <p><span class="az-txt">Berlin — Avropanın ən azad şəhəridir. Burada heç kim maraqlanmır kimsiniz, nə iş görürsünüz. Evdən uzaqda, tanışlardan uzaqda düşünmək daha asandır. Üstəlik bura klub mədəniyyətinin dünya paytaxtıdır — və biz bu şəhərdə yaşayırıq.</span><span class="ru-txt">Берлин — самый свободный город Европы. Здесь никому нет дела, кто вы и чем занимаетесь. Вдали от дома и знакомых думается легче. К тому же это мировая столица клубной культуры — и мы в этом городе живём.</span></p>
+        </details>
+        <details>
+          <summary><span class="az-txt">Qrupda kimlər olacaq?</span><span class="ru-txt">Кто будет в группе?</span></summary>
+          <p><span class="az-txt">Cəmi 2–3 nəfər — Azərbaycandan, Qazaxıstandan, Türkiyədən sizin yaşda kişilər. Hamı eyni seçimdən keçir, təsadüfi adam olmur.</span><span class="ru-txt">Всего 2–3 человека — мужчины вашего возраста из Азербайджана, Казахстана, Турции. Все проходят один и тот же отбор, случайных людей не бывает.</span></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLY -->
+  <section id="apply">
+    <div class="wrap">
+      <p class="sec-label"><span class="az-txt">Müraciət</span><span class="ru-txt">Заявка</span></p>
+      <h2><span class="az-txt">Müraciət 5 dəqiqə çəkir.</span><span class="ru-txt">Заявка занимает 5 минут.</span></h2>
+      <div class="panel">
+        <p class="lede" style="margin-top:0">
+          <span class="az-txt">Hər müraciəti təsisçilər özü oxuyur. Uyğun namizədlərlə qısa onlayn söhbət təşkil olunur, dəvət yalnız bundan sonra göndərilir. Cavab hamıya gəlmir — qrup kiçikdir.</span>
+          <span class="ru-txt">Каждую заявку основатели читают сами. С подходящими кандидатами организуется короткий онлайн-разговор, приглашение отправляется только после него. Ответ приходит не всем — группа маленькая.</span>
+        </p>
+        <form id="apply-form" novalidate>
+          <div class="fgrid">
+            <div class="field">
+              <label for="f-name"><span class="az-txt">Adınız</span><span class="ru-txt">Ваше имя</span></label>
+              <input id="f-name" name="name" type="text" required autocomplete="given-name">
+            </div>
+            <div class="field">
+              <label for="f-age"><span class="az-txt">Yaşınız</span><span class="ru-txt">Возраст</span></label>
+              <select id="f-age" name="age" required>
+                <option value="" selected disabled>—</option>
+                <option>28–32</option><option>33–37</option><option>38–42</option><option>43–47</option><option>48+</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-city"><span class="az-txt">Şəhəriniz</span><span class="ru-txt">Город</span></label>
+              <input id="f-city" name="city" type="text" required>
+            </div>
+            <div class="field">
+              <label for="f-contact"><span class="az-txt">Əlaqə (Telegram / WhatsApp)</span><span class="ru-txt">Контакт (Telegram / WhatsApp)</span></label>
+              <input id="f-contact" name="contact" type="text" required placeholder="+994 …">
+            </div>
+            <div class="field full">
+              <label for="f-stuck"><span class="az-txt">Nəyi dəyişmək istəyirsiniz? Öz sözlərinizlə.</span><span class="ru-txt">Что вы хотите изменить? Своими словами.</span></label>
+              <textarea id="f-stuck" name="stuck" required></textarea>
+            </div>
+            <div class="field full">
+              <label for="f-tried"><span class="az-txt">Özünüz haqqında bir neçə cümlə: nə işlə məşğulsunuz, proqramla niyə maraqlandınız</span><span class="ru-txt">Пару предложений о себе: чем занимаетесь, почему заинтересовала программа</span></label>
+              <textarea id="f-tried" name="tried" required></textarea>
+            </div>
+            <div class="field">
+              <label for="f-tier"><span class="az-txt">Hansı paket maraqlıdır?</span><span class="ru-txt">Какой пакет интересен?</span></label>
+              <select id="f-tier" name="tier">
+                <option value="" selected disabled>—</option>
+                <option>Member</option><option>Inner Circle</option><option>Founder's Table</option>
+                <option value="undecided">Hələ bilmirəm / Пока не знаю</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-when"><span class="az-txt">Nə vaxt gələ bilərsiniz?</span><span class="ru-txt">Когда можете приехать?</span></label>
+              <select id="f-when" name="when">
+                <option value="" selected disabled>—</option>
+                <option>1–2 ay / месяца</option><option>3–4 ay / месяца</option><option>6+ ay / месяцев</option>
+              </select>
+            </div>
+          </div>
+          <div class="consent">
+            <input id="f-consent" type="checkbox" required>
+            <label for="f-consent" style="text-transform:none;letter-spacing:0;font-weight:400;font-size:13.5px;line-height:1.5">
+              <span class="az-txt">Müraciətimin seçim üçün baxılmasına razıyam. Məlumatlarım heç kimə ötürülmür.</span>
+              <span class="ru-txt">Согласен, что заявка будет рассмотрена для отбора. Данные никому не передаются.</span>
+            </label>
+          </div>
+          <div class="submit-row">
+            <button class="btn" type="submit"><span class="az-txt">Müraciəti göndərin</span><span class="ru-txt">Отправить заявку</span></button>
+            <span class="quiet"><span class="az-txt">Cavab: 5 iş günü ərzində</span><span class="ru-txt">Ответ: в течение 5 рабочих дней</span></span>
+          </div>
+        </form>
+        <div class="form-ok" id="form-ok">
+          <span class="az-txt">Müraciətiniz çatdı. Hər müraciəti özümüz oxuyuruq — uyğun olsanız, 5 iş günü ərzində yazdığınız kontakta özümüz yazacağıq.</span>
+          <span class="ru-txt">Ваша заявка получена. Каждую заявку мы читаем сами — если вы подойдёте, напишем на указанный контакт в течение 5 рабочих дней.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="wordmark" href="#top">INCO<b>&nbsp;CLUB</b></a>
+      <nav class="foot-links">
+        <a href="#impressum"><span class="az-txt">Impressum</span><span class="ru-txt">Impressum</span></a>
+        <a href="#datenschutz"><span class="az-txt">Məxfilik</span><span class="ru-txt">Конфиденциальность</span></a>
+        <a href="#apply"><span class="az-txt">Müraciət</span><span class="ru-txt">Заявка</span></a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p id="impressum"><strong>Impressum:</strong> [ŞİRKƏT ADI — UG qeydiyyatından sonra doldurulacaq · Ünvan · Qeydiyyat nömrəsi · Məsul şəxs]. <em>Angaben gemäß § 5 TMG — vor dem Launch vervollständigen.</em></p>
+      <p id="datenschutz"><strong>Datenschutz / Məxfilik:</strong> <span class="az-txt">Form vasitəsilə göndərilən məlumatlar yalnız müraciətə baxılması üçün istifadə olunur, heç kimə ötürülmür; istənilən vaxt silinməsini istəyə bilərsiniz. [Tam mətn launch-dan əvvəl əlavə olunacaq.]</span><span class="ru-txt">Данные, отправленные через форму, используются только для рассмотрения заявки, никому не передаются; их удаление можно запросить в любой момент. [Полный текст будет добавлен до запуска.]</span></p>
+      <p>© 2026 INCO CLUB · Berlin</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- language ----
+  function setLang(l){
+    document.documentElement.classList.toggle('lang-ru', l==='ru');
+    document.documentElement.lang = l;
+    document.getElementById('btn-az').classList.toggle('on', l==='az');
+    document.getElementById('btn-ru').classList.toggle('on', l==='ru');
+    try{localStorage.setItem('inco-lang', l);}catch(e){}
+  }
+  try{
+    var saved = localStorage.getItem('inco-lang');
+    if(saved==='ru') setLang('ru');
+  }catch(e){}
+
+  // ---- application form ----
+  // Setup: create a form endpoint at https://formspree.io (free tier is enough),
+  // then paste the endpoint URL below, e.g. "https://formspree.io/f/abcd1234".
+  var FORM_ENDPOINT = "";
+
+  var form = document.getElementById('apply-form');
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if(!form.reportValidity()) return;
+    var data = new FormData(form);
+    data.append('lang', document.documentElement.lang);
+    var done = function(){
+      form.classList.add('sent');
+      document.getElementById('form-ok').classList.add('show');
+      document.getElementById('form-ok').scrollIntoView({behavior:'smooth', block:'center'});
+    };
+    if(FORM_ENDPOINT){
+      fetch(FORM_ENDPOINT, {method:'POST', body:data, headers:{'Accept':'application/json'}})
+        .then(function(r){ if(r.ok){ done(); } else { alert('Xəta baş verdi. Bir az sonra yenidən cəhd edin. / Произошла ошибка, попробуйте позже.'); } })
+        .catch(function(){ alert('Şəbəkə xətası. / Ошибка сети.'); });
+    } else {
+      // No endpoint configured yet — fall back to a pre-filled email draft.
+      var body = '';
+      data.forEach(function(v,k){ body += k + ': ' + v + '\n'; });
+      window.location.href = 'mailto:apply@incoclub.berlin?subject=' +
+        encodeURIComponent('INCO CLUB — müraciət') + '&body=' + encodeURIComponent(body);
+      done();
+    }
+  });
+</script>
+</body>
+</html>
