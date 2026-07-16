@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Müraciət — INCO CLUB</title>
+<meta name="description" content="Müraciət 5 dəqiqə çəkir. Hər müraciət oxunur, cavab 5 iş günü ərzində.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="index.html">INCO<b>&nbsp;CLUB</b></a>
+    <nav class="nav-links">
+      <a href="program.html"><span class="az-txt">Proqram</span><span class="ru-txt">Программа</span></a>
+      <a href="packages.html"><span class="az-txt">Paketlər</span><span class="ru-txt">Пакеты</span></a>
+      <a href="privacy.html"><span class="az-txt">Qaydalar</span><span class="ru-txt">Правила</span></a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Dil / Язык">
+        <button id="btn-az" class="on" onclick="setLang('az')">AZ</button>
+        <button id="btn-ru" onclick="setLang('ru')">RU</button>
+      </div>
+      <a class="btn" href="apply.html">
+        <span class="az-txt">Müraciət edin</span><span class="ru-txt">Подать заявку</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap page-head">
+    <p class="sec-label"><span class="az-txt">Müraciət</span><span class="ru-txt">Заявка</span></p>
+    <h1><span class="az-txt">Müraciət 5 dəqiqə çəkir.</span><span class="ru-txt">Заявка занимает 5 минут.</span></h1>
+  </div>
+
+  <section id="apply" style="padding-top:40px">
+    <div class="wrap">
+      <div class="panel" style="margin-top:0">
+        <p class="lede" style="margin-top:0">
+          <span class="az-txt">Hər müraciəti bələdçilər özü oxuyur. Uyğun namizədlərlə qısa onlayn söhbət təşkil olunur, dəvət yalnız bundan sonra göndərilir. Cavab hamıya gəlmir — qrup kiçikdir.</span>
+          <span class="ru-txt">Каждую заявку проводники читают сами. С подходящими кандидатами организуется короткий онлайн-разговор, приглашение отправляется только после него. Ответ приходит не всем — группа маленькая.</span>
+        </p>
+        <form id="apply-form" novalidate>
+          <div class="fgrid">
+            <div class="field">
+              <label for="f-name"><span class="az-txt">Adınız</span><span class="ru-txt">Ваше имя</span></label>
+              <input id="f-name" name="name" type="text" required autocomplete="given-name">
+            </div>
+            <div class="field">
+              <label for="f-age"><span class="az-txt">Yaşınız</span><span class="ru-txt">Возраст</span></label>
+              <select id="f-age" name="age" required>
+                <option value="" selected disabled>—</option>
+                <option>28–32</option><option>33–37</option><option>38–42</option><option>43–47</option><option>48+</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-city"><span class="az-txt">Şəhəriniz</span><span class="ru-txt">Город</span></label>
+              <input id="f-city" name="city" type="text" required>
+            </div>
+            <div class="field">
+              <label for="f-contact"><span class="az-txt">Əlaqə (Telegram / WhatsApp)</span><span class="ru-txt">Контакт (Telegram / WhatsApp)</span></label>
+              <input id="f-contact" name="contact" type="text" required placeholder="+994 …">
+            </div>
+            <div class="field full">
+              <label for="f-stuck"><span class="az-txt">Nəyi dəyişmək istəyirsiniz? Öz sözlərinizlə.</span><span class="ru-txt">Что вы хотите изменить? Своими словами.</span></label>
+              <textarea id="f-stuck" name="stuck" required></textarea>
+            </div>
+            <div class="field full">
+              <label for="f-tried"><span class="az-txt">Özünüz haqqında bir neçə cümlə: nə işlə məşğulsunuz, proqramla niyə maraqlandınız</span><span class="ru-txt">Пару предложений о себе: чем занимаетесь, почему заинтересовала программа</span></label>
+              <textarea id="f-tried" name="tried" required></textarea>
+            </div>
+            <div class="field">
+              <label for="f-tier"><span class="az-txt">Hansı paket maraqlıdır?</span><span class="ru-txt">Какой пакет интересен?</span></label>
+              <select id="f-tier" name="tier">
+                <option value="" selected disabled>—</option>
+                <option>Member</option><option>Inner Circle</option><option>Founder's Table</option>
+                <option value="undecided">Hələ bilmirəm / Пока не знаю</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-when"><span class="az-txt">Nə vaxt gələ bilərsiniz?</span><span class="ru-txt">Когда можете приехать?</span></label>
+              <select id="f-when" name="when">
+                <option value="" selected disabled>—</option>
+                <option>1–2 ay / месяца</option><option>3–4 ay / месяца</option><option>6+ ay / месяцев</option>
+              </select>
+            </div>
+          </div>
+          <div class="consent">
+            <input id="f-consent" type="checkbox" required>
+            <label for="f-consent" style="text-transform:none;letter-spacing:0;font-weight:400;font-size:13.5px;line-height:1.5">
+              <span class="az-txt">Müraciətimin seçim üçün baxılmasına razıyam. Məlumatlarım heç kimə ötürülmür.</span>
+              <span class="ru-txt">Согласен, что заявка будет рассмотрена для отбора. Данные никому не передаются.</span>
+            </label>
+          </div>
+          <div class="submit-row">
+            <button class="btn" type="submit"><span class="az-txt">Müraciəti göndərin</span><span class="ru-txt">Отправить заявку</span></button>
+            <span class="quiet"><span class="az-txt">Cavab: 5 iş günü ərzində</span><span class="ru-txt">Ответ: в течение 5 рабочих дней</span></span>
+          </div>
+        </form>
+        <div class="form-ok" id="form-ok">
+          <span class="az-txt">Müraciətiniz çatdı. Hər müraciəti özümüz oxuyuruq — uyğun olsanız, 5 iş günü ərzində yazdığınız kontakta özümüz yazacağıq.</span>
+          <span class="ru-txt">Ваша заявка получена. Каждую заявку мы читаем сами — если вы подойдёте, напишем на указанный контакт в течение 5 рабочих дней.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="wordmark" href="index.html">INCO<b>&nbsp;CLUB</b></a>
+      <nav class="foot-links">
+        <a href="program.html"><span class="az-txt">Proqram</span><span class="ru-txt">Программа</span></a>
+        <a href="packages.html"><span class="az-txt">Paketlər</span><span class="ru-txt">Пакеты</span></a>
+        <a href="privacy.html"><span class="az-txt">Qaydalar</span><span class="ru-txt">Правила</span></a>
+        <a href="apply.html"><span class="az-txt">Müraciət</span><span class="ru-txt">Заявка</span></a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p><strong>Impressum:</strong> [ŞİRKƏT ADI — UG qeydiyyatından sonra doldurulacaq · Ünvan · Qeydiyyat nömrəsi · Məsul şəxs]. <em>Angaben gemäß § 5 TMG — vor dem Launch vervollständigen.</em></p>
+      <p>© 2026 INCO CLUB · Berlin</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
