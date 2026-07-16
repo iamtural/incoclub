@@ -37,7 +37,7 @@
 
   /* ---------- header ---------- */
   header{
-    position:fixed;top:0;left:0;right:0;z-index:50;
+    position:sticky;top:0;z-index:50;
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     background:rgba(7,5,6,.72);
     box-shadow:0 1px 0 var(--hairline);
@@ -71,7 +71,7 @@
   .btn-ghost:hover{background:rgba(236,229,224,.06);box-shadow:0 0 0 1px rgba(236,229,224,.34) inset}
 
   /* ---------- hero ---------- */
-  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;padding-top:64px}
+  .hero{min-height:86svh;display:flex;flex-direction:column;justify-content:center;position:relative}
   .hero-bg{
     position:absolute;inset:0;pointer-events:none;
     background:
@@ -264,7 +264,7 @@
   }
   .nav-links a:hover{color:var(--ink)}
   .nav-links a.active{color:var(--red)}
-  .page-head{padding-top:150px}
+  .page-head{padding-top:80px}
   .page-head h1{font-size:clamp(36px,5.6vw,64px);max-width:20ch}
   .page-head .lede{margin-top:20px}
 
@@ -289,10 +289,13 @@
   }
   .cta-strip h2{margin:0 auto 26px;max-width:20ch}
   @media (max-width:820px){
-    .nav{flex-wrap:wrap;height:auto;min-height:64px;padding-top:10px;padding-bottom:10px;row-gap:6px}
+    .nav{flex-wrap:wrap;height:auto;min-height:56px;padding-top:10px;padding-bottom:10px;row-gap:4px;column-gap:10px}
     .nav-links{order:3;width:100%;justify-content:flex-start;gap:20px;overflow-x:auto}
-    .nav .btn{display:inline-block;padding:11px 16px;font-size:11px}
+    .nav .btn{display:inline-block;padding:10px 12px;font-size:10px;letter-spacing:.16em}
+    .wordmark{font-size:15px;letter-spacing:.22em}
+    .lang button{padding:7px 10px}
+    .nav-right{gap:10px}
     .reviews{grid-template-columns:1fr}
-    .page-head{padding-top:120px}
+    .page-head{padding-top:44px}
     .cta-strip .inner{padding:38px 24px}
   }
