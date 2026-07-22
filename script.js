@@ -14,25 +14,41 @@ try{
 
 // ---- scroll-triggered reveal ----
 (function(){
-  document.querySelectorAll('.reveal-io').forEach(function(el){
+  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal-io'));
+  els.forEach(function(el){
     var parent = el.parentElement;
     var siblings = Array.prototype.filter.call(parent.children, function(c){return c.classList.contains('reveal-io');});
     var idx = siblings.indexOf(el);
     el.style.transitionDelay = Math.min(idx * 90, 360) + 'ms';
   });
+
+  function reveal(el){ el.classList.add('in-view'); }
+
+  // Reveal anything already on-screen at load immediately — some browsers
+  // delay IntersectionObserver's first callback, which would otherwise
+  // leave already-visible content permanently invisible.
+  var vh = window.innerHeight || document.documentElement.clientHeight;
+  els.forEach(function(el){
+    var r = el.getBoundingClientRect();
+    if(r.top < vh && r.bottom > 0) reveal(el);
+  });
+
   if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
         if(entry.isIntersecting){
-          entry.target.classList.add('in-view');
+          reveal(entry.target);
           io.unobserve(entry.target);
         }
       });
     }, {threshold:0.15, rootMargin:'0px 0px -40px 0px'});
-    document.querySelectorAll('.reveal-io').forEach(function(el){ io.observe(el); });
+    els.forEach(function(el){ if(!el.classList.contains('in-view')) io.observe(el); });
   } else {
-    document.querySelectorAll('.reveal-io').forEach(function(el){ el.classList.add('in-view'); });
+    els.forEach(reveal);
   }
+
+  // Hard safety net: guarantee visibility no matter what goes wrong above.
+  setTimeout(function(){ els.forEach(reveal); }, 300);
 })();
 
 // ---- application form (apply page only) ----
