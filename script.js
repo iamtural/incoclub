@@ -12,6 +12,29 @@ try{
   if(saved==='ru') setLang('ru');
 }catch(e){}
 
+// ---- scroll-triggered reveal ----
+(function(){
+  document.querySelectorAll('.reveal-io').forEach(function(el){
+    var parent = el.parentElement;
+    var siblings = Array.prototype.filter.call(parent.children, function(c){return c.classList.contains('reveal-io');});
+    var idx = siblings.indexOf(el);
+    el.style.transitionDelay = Math.min(idx * 90, 360) + 'ms';
+  });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.15, rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal-io').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal-io').forEach(function(el){ el.classList.add('in-view'); });
+  }
+})();
+
 // ---- application form (apply page only) ----
 // Setup: create a form endpoint at https://formspree.io (free tier is enough),
 // then paste the endpoint URL below, e.g. "https://formspree.io/f/abcd1234".
